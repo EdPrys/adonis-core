@@ -1,4 +1,5 @@
 import { test } from '@japa/runner'
+import limiter from '@adonisjs/limiter/services/main'
 import testUtils from '@adonisjs/core/services/test_utils'
 
 const signupBody = (email: string) => ({
@@ -10,6 +11,7 @@ const signupBody = (email: string) => ({
 
 test.group('Auth tokens: access + refresh', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.setup(() => limiter.clear())
 
   test('signup returns an access token and a refresh token', async ({ client, assert }) => {
     const response = await client.post('/api/v1/auth/signup').json(signupBody('signup@example.com'))
@@ -119,5 +121,21 @@ test.group('Auth tokens: access + refresh', (group) => {
 
     const refresh = await client.post('/api/v1/auth/refresh').json({ refreshToken: b.refreshToken })
     refresh.assertStatus(200)
+  })
+
+  test('login is throttled after 5 attempts for one email, other emails still work', async ({
+    client,
+  }) => {
+    const attempt = (email: string) =>
+      client.post('/api/v1/auth/login').json({ email, password: 'wrong-password' })
+
+    for (let i = 0; i < 5; i++) {
+      const response = await attempt('victim@example.com')
+      response.assertStatus(400)
+    }
+    const blocked = await attempt('VICTIM@example.com')
+    blocked.assertStatus(429)
+    const other = await attempt('other@example.com')
+    other.assertStatus(400)
   })
 })

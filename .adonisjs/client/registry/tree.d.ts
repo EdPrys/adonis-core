@@ -21,4 +21,24 @@ export interface ApiDefinition {
       destroy: typeof routes['profile.access_tokens.destroy']
     }
   }
+  organizations: {
+    index: typeof routes['organizations.index']
+    store: typeof routes['organizations.store']
+    show: typeof routes['organizations.show']
+    update: typeof routes['organizations.update']
+  }
+  invitations: {
+    accept: typeof routes['invitations.accept']
+    index: typeof routes['invitations.index']
+    store: typeof routes['invitations.store']
+    destroy: typeof routes['invitations.destroy']
+  }
+  members: {
+    index: typeof routes['members.index']
+    update: typeof routes['members.update']
+    destroy: typeof routes['members.destroy']
+  }
+  activityLogs: {
+    index: typeof routes['activity_logs.index']
+  }
 }

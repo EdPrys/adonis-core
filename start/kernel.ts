@@ -46,4 +46,6 @@ router.use([
  */
 export const middleware = router.named({
   auth: () => import('#middleware/auth_middleware'),
+  organization: () => import('#middleware/organization_middleware'),
+  can: () => import('#middleware/can_middleware'),
 })

@@ -5,7 +5,11 @@
 
 export const controllers = {
   AccessTokens: () => import('#controllers/access_tokens_controller'),
+  ActivityLogs: () => import('#controllers/activity_logs_controller'),
+  Invitations: () => import('#controllers/invitations_controller'),
+  Members: () => import('#controllers/members_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
+  Organizations: () => import('#controllers/organizations_controller'),
   Profile: () => import('#controllers/profile_controller'),
   RefreshTokens: () => import('#controllers/refresh_tokens_controller'),
 }
