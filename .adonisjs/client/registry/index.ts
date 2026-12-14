@@ -32,6 +32,18 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"profile"]],
     types: placeholder as Registry['profile.profile.show']['types'],
   },
+  'profile.profile.update': {
+    methods: ["PATCH"],
+    pattern: '/api/v1/account/profile',
+    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"profile"]],
+    types: placeholder as Registry['profile.profile.update']['types'],
+  },
+  'profile.profile.destroy': {
+    methods: ["DELETE"],
+    pattern: '/api/v1/account/profile',
+    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"profile"]],
+    types: placeholder as Registry['profile.profile.destroy']['types'],
+  },
   'profile.access_tokens.destroy': {
     methods: ["POST"],
     pattern: '/api/v1/account/logout',
@@ -67,6 +79,18 @@ const routes = {
     pattern: '/api/v1/organizations/:organizationId',
     tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"]],
     types: placeholder as Registry['organizations.update']['types'],
+  },
+  'users.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/organizations/:organizationId/users',
+    tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"users"]],
+    types: placeholder as Registry['users.index']['types'],
+  },
+  'users.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/organizations/:organizationId/users/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"users"],[1,"id"]],
+    types: placeholder as Registry['users.show']['types'],
   },
   'members.index': {
     methods: ["GET","HEAD"],
@@ -109,6 +133,42 @@ const routes = {
     pattern: '/api/v1/organizations/:organizationId/activity',
     tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"activity"]],
     types: placeholder as Registry['activity_logs.index']['types'],
+  },
+  'shipments.shipments.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/organizations/:organizationId/shipments',
+    tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"shipments"]],
+    types: placeholder as Registry['shipments.shipments.index']['types'],
+  },
+  'shipments.shipments.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/organizations/:organizationId/shipments',
+    tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"shipments"]],
+    types: placeholder as Registry['shipments.shipments.store']['types'],
+  },
+  'shipments.shipments.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/organizations/:organizationId/shipments/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"shipments"],[1,"id"]],
+    types: placeholder as Registry['shipments.shipments.show']['types'],
+  },
+  'shipments.shipments.assign': {
+    methods: ["POST"],
+    pattern: '/api/v1/organizations/:organizationId/shipments/:id/assign',
+    tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"shipments"],[1,"id"],[0,"assign"]],
+    types: placeholder as Registry['shipments.shipments.assign']['types'],
+  },
+  'shipments.shipments.start': {
+    methods: ["POST"],
+    pattern: '/api/v1/organizations/:organizationId/shipments/:id/start',
+    tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"shipments"],[1,"id"],[0,"start"]],
+    types: placeholder as Registry['shipments.shipments.start']['types'],
+  },
+  'shipments.shipments.deliver': {
+    methods: ["POST"],
+    pattern: '/api/v1/organizations/:organizationId/shipments/:id/deliver',
+    tokens: [[0,"api"],[0,"v1"],[0,"organizations"],[1,"organizationId"],[0,"shipments"],[1,"id"],[0,"deliver"]],
+    types: placeholder as Registry['shipments.shipments.deliver']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

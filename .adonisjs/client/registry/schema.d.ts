@@ -60,6 +60,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['show']>>>
     }
   }
+  'profile.profile.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/account/profile'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/user').updateUserValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/user').updateUserValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'profile.profile.destroy': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/account/profile'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['destroy']>>>
+    }
+  }
   'profile.access_tokens.destroy': {
     methods: ["POST"]
     pattern: '/api/v1/account/logout'
@@ -136,6 +162,32 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/organizations_controller').default['update']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/organizations_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/organizations_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'users.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/organizations/:organizationId/users'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { organizationId: ParamValue }
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/user').listUsersValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/users_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/users_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/users_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'users.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/organizations/:organizationId/users/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { organizationId: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/users_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/users_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/users_controller').default['show']>>>
     }
   }
   'members.index': {
@@ -227,6 +279,84 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/activity_logs_controller').default['index']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/activity_logs_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/activity_logs_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'shipments.shipments.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/organizations/:organizationId/shipments'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { organizationId: ParamValue }
+      query: ExtractQueryForGet<InferInput<(typeof import('#domains/logistics/shipment_validator').listShipmentsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'shipments.shipments.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/organizations/:organizationId/shipments'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#domains/logistics/shipment_validator').createShipmentValidator)>>
+      paramsTuple: [ParamValue]
+      params: { organizationId: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#domains/logistics/shipment_validator').createShipmentValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'shipments.shipments.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/organizations/:organizationId/shipments/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { organizationId: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['show']>>>
+    }
+  }
+  'shipments.shipments.assign': {
+    methods: ["POST"]
+    pattern: '/api/v1/organizations/:organizationId/shipments/:id/assign'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#domains/logistics/shipment_validator').assignShipmentValidator)>>
+      paramsTuple: [ParamValue, ParamValue]
+      params: { organizationId: ParamValue; id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#domains/logistics/shipment_validator').assignShipmentValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['assign']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['assign']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['assign']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'shipments.shipments.start': {
+    methods: ["POST"]
+    pattern: '/api/v1/organizations/:organizationId/shipments/:id/start'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { organizationId: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['start']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['start']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['start']>>>
+    }
+  }
+  'shipments.shipments.deliver': {
+    methods: ["POST"]
+    pattern: '/api/v1/organizations/:organizationId/shipments/:id/deliver'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#domains/logistics/shipment_validator').deliverShipmentValidator)>>
+      paramsTuple: [ParamValue, ParamValue]
+      params: { organizationId: ParamValue; id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#domains/logistics/shipment_validator').deliverShipmentValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['deliver']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['deliver']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#domains/logistics/shipments_controller').default['deliver']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
 }

@@ -22,6 +22,7 @@
     "#exceptions/*": "./app/exceptions/*.js",
     "#models/*": "./app/models/*.js",
     "#mails/*": "./app/mails/*.js",
+    "#openapi/*": "./app/openapi/*.js",
     "#repositories/*": "./app/repositories/*.js",
     "#services/*": "./app/services/*.js",
     "#workflow/*": "./app/workflow/*.js",
@@ -73,7 +74,8 @@
     "@vinejs/vine": "^4.4.0",
     "luxon": "^3.7.2",
     "pg": "^8.23.1",
-    "reflect-metadata": "^0.2.2"
+    "reflect-metadata": "^0.2.2",
+    "swagger-ui-dist": "^5.36.0"
   },
   "hotHook": {
     "boundaries": [
@@ -83,6 +85,7 @@
     ]
   },
   "allowScripts": {
+    "@scarf/scarf": false,
     "@swc/core": true,
     "better-sqlite3": true,
     "esbuild": true,

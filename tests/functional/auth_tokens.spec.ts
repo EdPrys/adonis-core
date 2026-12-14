@@ -1,6 +1,7 @@
 import { test } from '@japa/runner'
 import limiter from '@adonisjs/limiter/services/main'
 import testUtils from '@adonisjs/core/services/test_utils'
+import { dataOf } from '#tests/helpers'
 
 const signupBody = (email: string) => ({
   name: 'Ivan',
@@ -42,7 +43,7 @@ test.group('Auth tokens: access + refresh', (group) => {
       .get('/api/v1/account/profile')
       .bearerToken(login.body().data.accessToken)
     profile.assertStatus(200)
-    assert.equal(profile.body().data.email, 'login@example.com')
+    assert.equal(dataOf(profile).email, 'login@example.com')
   })
 
   test('refresh rotates: a new pair works, the used refresh token is refused', async ({

@@ -16,6 +16,8 @@ export interface ApiDefinition {
   profile: {
     profile: {
       show: typeof routes['profile.profile.show']
+      update: typeof routes['profile.profile.update']
+      destroy: typeof routes['profile.profile.destroy']
     }
     accessTokens: {
       destroy: typeof routes['profile.access_tokens.destroy']
@@ -33,6 +35,10 @@ export interface ApiDefinition {
     store: typeof routes['invitations.store']
     destroy: typeof routes['invitations.destroy']
   }
+  users: {
+    index: typeof routes['users.index']
+    show: typeof routes['users.show']
+  }
   members: {
     index: typeof routes['members.index']
     update: typeof routes['members.update']
@@ -40,5 +46,15 @@ export interface ApiDefinition {
   }
   activityLogs: {
     index: typeof routes['activity_logs.index']
+  }
+  shipments: {
+    shipments: {
+      index: typeof routes['shipments.shipments.index']
+      store: typeof routes['shipments.shipments.store']
+      show: typeof routes['shipments.shipments.show']
+      assign: typeof routes['shipments.shipments.assign']
+      start: typeof routes['shipments.shipments.start']
+      deliver: typeof routes['shipments.shipments.deliver']
+    }
   }
 }
