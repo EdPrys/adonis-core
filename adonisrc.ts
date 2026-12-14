@@ -66,6 +66,7 @@ export default defineConfig({
   */
   preloads: [
     () => import('#start/routes'),
+    () => import('#domains/logistics/routes'),
     () => import('#start/kernel'),
     () => import('#start/validator'),
   ],

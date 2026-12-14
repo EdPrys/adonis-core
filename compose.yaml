@@ -1,4 +1,4 @@
-name: driving-api
+name: adonis-core
 
 services:
   postgres:

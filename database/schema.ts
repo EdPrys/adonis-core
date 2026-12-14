@@ -142,19 +142,48 @@ export class RateLimitSchema extends BaseModel {
   declare points: number
 }
 
+export class ShipmentSchema extends BaseModel {
+  static $columns = ['createdAt', 'deliveryAddress', 'driverId', 'id', 'organizationId', 'pickupAddress', 'receivedBy', 'status', 'updatedAt'] as const
+  $columns = ShipmentSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare deliveryAddress: string
+  @column()
+  declare driverId: number | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare organizationId: number
+  @column()
+  declare pickupAddress: string
+  @column()
+  declare receivedBy: string | null
+  @column()
+  declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
+  static $columns = ['contacts', 'createdAt', 'email', 'id', 'name', 'password', 'secondName', 'socialMedia', 'updatedAt'] as const
   $columns = UserSchema.$columns
+  @column()
+  declare contacts: any
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
   declare email: string
-  @column()
-  declare fullName: string | null
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare name: string
   @column({ serializeAs: null })
   declare password: string
+  @column()
+  declare secondName: string | null
+  @column()
+  declare socialMedia: any
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 }

@@ -36,6 +36,8 @@ router
     router
       .group(() => {
         router.get('profile', [controllers.Profile, 'show'])
+        router.patch('profile', [controllers.Profile, 'update'])
+        router.delete('profile', [controllers.Profile, 'destroy'])
         router.post('logout', [controllers.AccessTokens, 'destroy'])
       })
       .prefix('account')
@@ -59,6 +61,13 @@ router
         router
           .patch('/', [controllers.Organizations, 'update'])
           .use(middleware.can('organization.update'))
+
+        router
+          .group(() => {
+            router.get('users', [controllers.Users, 'index'])
+            router.get('users/:id', [controllers.Users, 'show'])
+          })
+          .use(middleware.can('members.read'))
 
         router.get('members', [controllers.Members, 'index']).use(middleware.can('members.read'))
         router

@@ -4,7 +4,7 @@ import Membership from '#models/membership'
 import Organization from '#models/organization'
 
 export const createUser = (email: string) =>
-  User.create({ fullName: 'Test User', email, password: 'secret-pass-1' })
+  User.create({ name: 'Test', secondName: 'User', email, password: 'secret-pass-1' })
 
 export async function createMember(organization: Organization, role: Role, email: string) {
   const user = await createUser(email)

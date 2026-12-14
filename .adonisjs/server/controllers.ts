@@ -12,4 +12,5 @@ export const controllers = {
   Organizations: () => import('#controllers/organizations_controller'),
   Profile: () => import('#controllers/profile_controller'),
   RefreshTokens: () => import('#controllers/refresh_tokens_controller'),
+  Users: () => import('#controllers/users_controller'),
 }

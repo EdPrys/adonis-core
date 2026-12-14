@@ -5,8 +5,11 @@ export default class UserTransformer extends BaseTransformer<User> {
   toObject() {
     return this.pick(this.resource, [
       'id',
-      'fullName',
+      'name',
+      'secondName',
       'email',
+      'contacts',
+      'socialMedia',
       'createdAt',
       'updatedAt',
       'initials',

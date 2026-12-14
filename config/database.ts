@@ -20,7 +20,7 @@ const dbConfig = defineConfig({
       },
       migrations: {
         naturalSort: true,
-        paths: ['database/migrations'],
+        paths: ['database/migrations', 'domains/logistics/migrations'],
       },
       /**
        * "migration:run" regenerates database/schema.ts from the real tables.
