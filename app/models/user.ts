@@ -1,4 +1,7 @@
+import Membership from '#models/membership'
+import { hasMany } from '@adonisjs/lucid/orm'
 import { UserSchema } from '#database/schema'
+import type { HasMany } from '@adonisjs/lucid/types/relations'
 import hash from '@adonisjs/core/services/hash'
 import { compose } from '@adonisjs/core/helpers'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
@@ -7,6 +10,18 @@ import { type AccessToken, DbAccessTokensProvider } from '@adonisjs/auth/access_
 /** A short-lived access token keeps a stolen one useful only briefly; the client renews it with the refresh token. */
 export const ACCESS_TOKEN_TTL = '15 minutes'
 export const REFRESH_TOKEN_TTL = '30 days'
+
+export interface UserContacts {
+  phone?: string
+  telegram?: string
+  whatsapp?: string
+}
+
+export interface UserSocialMedia {
+  facebook?: string
+  instagram?: string
+  linkedin?: string
+}
 
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   static accessTokens = DbAccessTokensProvider.forModel(User, {
@@ -22,12 +37,20 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   })
 
   declare currentAccessToken?: AccessToken
+  declare contacts: UserContacts
+  declare socialMedia: UserSocialMedia
+
+  @hasMany(() => Membership)
+  declare memberships: HasMany<typeof Membership>
+
+  get fullName(): string {
+    return [this.name, this.secondName].filter(Boolean).join(' ')
+  }
 
   get initials() {
-    const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
-    if (first && last) {
-      return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
-    }
-    return `${first.slice(0, 2)}`.toUpperCase()
+    const initials = this.secondName
+      ? this.name.charAt(0) + this.secondName.charAt(0)
+      : this.name.slice(0, 2)
+    return initials.toUpperCase()
   }
 }

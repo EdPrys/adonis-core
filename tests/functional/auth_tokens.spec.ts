@@ -3,7 +3,8 @@ import limiter from '@adonisjs/limiter/services/main'
 import testUtils from '@adonisjs/core/services/test_utils'
 
 const signupBody = (email: string) => ({
-  fullName: 'Ivan Petrenko',
+  name: 'Ivan',
+  secondName: 'Petrenko',
   email,
   password: 'secret-pass-1',
   passwordConfirmation: 'secret-pass-1',
